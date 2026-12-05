@@ -8,12 +8,17 @@ import os
 #model_url = "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task"
 #urllib.request.urlretrieve(model_url, "hand_landmarker.task")
 
-#loading the images
-fingers_list = os.listdir("fingers")
+#loading the images (optional overlay feature)
 overlay_list = []
-for finger in fingers_list:
-    image = cv2.imread(f"fingers/{finger}")
-    overlay_list.append(image)
+fingers_folder = "fingers"
+if os.path.exists(fingers_folder):
+    fingers_list = os.listdir(fingers_folder)
+    for finger in fingers_list:
+        image = cv2.imread(f"{fingers_folder}/{finger}")
+        if image is not None:
+            overlay_list.append(image)
+else:
+    print(f"Note: '{fingers_folder}' folder not found - overlay feature disabled")
 
 #set up the tasks
 BaseOptions = mp.tasks.BaseOptions
